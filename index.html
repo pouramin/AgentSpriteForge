@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Last Lantern · Agent Sprite Forge · TunnelLab</title>
+  <meta name="description" content="Play The Last Lantern, a pixel-art mystery set in a Persian caravanserai. Explore the original Codex prompts, art directions and character designs.">
+  <link rel="canonical" href="https://pouramin.dev/AgentSpriteForge/">
+  <meta property="og:url" content="https://pouramin.dev/AgentSpriteForge/">
+  <meta property="og:title" content="The Last Lantern · TunnelLab">
+  <meta property="og:description" content="Play a pixel-art mystery in your browser and see the prompts behind the game.">
+  <meta property="og:image" content="https://pouramin.dev/AgentSpriteForge/images/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="icon" href="images/lantern.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&amp;family=Vazirmatn:wght@400;500;600;700;800;900&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="prompts.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+  <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="keyboard" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M5 9h.2M9.5 9h.2M14 9h.2M18.5 9h.2M5 12h.2M9.5 12h.2M14 12h.2M18.5 12h.2M8 15h8"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+  <symbol id="film" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9v6l5-3z" fill="currentColor"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <a class="brand" dir="ltr" href="#top"><b>TL</b>TunnelLab<span>.</span></a>
+  <nav>
+    <a href="#game" data-fa="بازی">Game</a>
+    <a href="#prompts" data-fa="پرامپت‌ها">Prompts</a>
+    <a href="#art" data-fa="طراحی‌ها">Concept art</a>
+    <a href="#video" data-fa="ویدیو">Video</a>
+  </nav>
+  <button class="btn small" id="language"><svg><use href="#globe"/></svg><span lang="fa" dir="rtl">فارسی</span></button>
+</div></header>
+<main>
+  <section class="wrap hero" id="game">
+    <div class="intro">
+      <div class="label"><i></i><span data-fa="ساخت بازی با کدکس">A Codex game experiment</span></div>
+      <h1><span data-fa="آخرین">The Last</span><br><em data-fa="فانوس">Lantern</em><img src="images/lantern.svg" alt=""></h1>
+      <p data-fa="هفده زمستان است که درهای کاروانسرا بسته مانده. با نامه‌ای که در آستر شال مادرت پیدا کرده‌ای، رد یک نغمهٔ فراموش‌شده را در کوهستان بگیر.">The mountain inn has been empty for seventeen winters. Carry a letter hidden in your mother’s scarf through a Persian caravanserai and piece together a forgotten melody.</p>
+      <div class="actions">
+        <a class="btn primary" href="game/" target="_blank" rel="noopener"><svg><use href="#play"/></svg><span data-fa="اجرای بازی در مرورگر">Play in browser</span></a>
+        <a class="btn" href="#prompts"><svg><use href="#terminal"/></svg><span data-fa="دیدن پرامپت‌ها">View prompts</span></a>
+      </div>
+      <div class="hint"><button id="help"><svg><use href="#keyboard"/></svg><span data-fa="راهنمای بازی">How to play</span></button><span data-fa="زبان بازی انگلیسی است">No install needed</span></div>
+    </div>
+    <figure class="frame" aria-roledescription="carousel">
+      <img class="shot" id="scene" src="images/court.png" width="320" height="204" fetchpriority="high" alt="The courier on a bridge facing a tiled stone arch">
+      <figcaption>
+        <span class="caption" aria-live="polite"><b id="num" dir="ltr">01 / 05</b><strong id="room">Court of Two Streams</strong></span>
+        <span class="arrows" dir="ltr">
+          <button id="prev" aria-label="Previous screenshot"><svg><use href="#arrow"/></svg></button>
+          <button id="next" aria-label="Next screenshot"><svg><use href="#arrow"/></svg></button>
+        </span>
+      </figcaption>
+    </figure>
+  </section>
+  <section id="prompts" class="block"><div class="wrap">
+    <div class="heading">
+      <div><div class="label" data-fa="مراحل ساخت با کدکس">Behind the build</div>
+      <h2 data-fa="پرامپت‌های ساخت بازی">Prompt library</h2></div>
+      <a class="btn small" id="downloadAll" download="The-Last-Lantern-prompts.txt"><svg><use href="#download"/></svg><span data-fa="دانلود همهٔ پرامپت‌ها">Download all prompts</span></a>
+    </div>
+    <div class="library">
+      <div>
+        <div class="switch" id="categories">
+          <button aria-pressed="true" data-fa="گفت‌وگو با کدکس">Codex</button>
+          <button aria-pressed="false" data-fa="تولید تصویر">Image prompts</button>
+        </div>
+        <div id="steps"></div>
+      </div>
+      <article class="reader">
+        <div class="reader-top"><h3 id="stage"></h3><button class="btn small" id="copyPrompt"><svg><use href="#copy"/></svg><span aria-live="polite" data-fa="کپی">Copy</span></button></div>
+        <div id="source" dir="ltr" lang="en" tabindex="0"></div>
+        <div class="reader-bottom"><span id="format"></span><button id="advance"><span data-fa="پرامپت بعدی">Next prompt</span><svg><use href="#arrow"/></svg></button></div>
+      </article>
+    </div>
+  </div></section>
+  <section id="art" class="block wrap">
+    <div class="heading">
+      <div><div class="label" data-fa="پیش از ساخت بازی">Concept art</div><h2 data-fa="انتخاب سبک بصری">Finding the look</h2></div>
+      <div class="switch" id="collections"><button aria-pressed="true" data-fa="محیط‌ها">Environments</button><button aria-pressed="false" data-fa="شخصیت‌ها">Characters</button></div>
+    </div>
+    <p id="artNote"></p>
+    <div id="designs"></div>
+  </section>
+  <section class="wrap" id="video">
+    <div class="movie">
+      <div class="poster"><img src="images/pool.png" loading="lazy" alt="" width="384" height="256">
+        <span id="soon"><svg><use href="#film"/></svg><span data-fa="به‌زودی">Coming soon</span></span>
+      </div>
+      <div class="movie-copy">
+        <div class="label" dir="ltr">TunnelLab / YouTube</div>
+        <h2 data-fa="پشت صحنهٔ آخرین فانوس">Making The Last Lantern</h2>
+        <p data-fa="در این ویدیو می‌بینی چطور از چهار طرح اولیه به یک بازی مرورگری با شخصیت ۳۲ پیکسلی، گذرگاه‌های مخفی و معماهای موسیقایی رسیدیم.">Follow the build from four courtyard sketches to a playable game with a 32-pixel courier, hidden passages and musical puzzles.</p>
+        <a id="watch" href="https://www.youtube.com/@tunnellab" target="_blank" rel="noopener"><span data-fa="کانال تونل‌لب در یوتیوب">Visit TunnelLab on YouTube</span> ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a href="https://pouramin.dev/" dir="ltr"><span class="sprite"></span>Amin Pour · TunnelLab</a><a href="#top"><span data-fa="بازگشت به بالا">Back to top</span> ↑</a></footer>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2 id="guideTitle" data-fa="راهنمای بازی">How to play</h2>
+  <p data-fa="برای حرکت، روی مسیر کلیک کن یا ضربه بزن. درخشش‌های طلایی را برای بررسی اشیا و لوزی‌های فیروزه‌ای را برای رفتن به فضای بعدی انتخاب کن.">Click or tap the paving to walk. Select gold glints to investigate objects and turquoise diamonds to enter passages.</p>
+  <dl>
+    <div><dt dir="ltr">WASD / ↑ ← ↓ →</dt><dd data-fa="حرکت">Walk</dd></div>
+    <div><dt>Shift</dt><dd data-fa="حرکت سریع‌تر">Move faster</dd></div>
+    <div><dt>E / Space</dt><dd data-fa="تعامل یا ادامه">Interact or continue</dd></div>
+    <div><dt>J</dt><dd data-fa="دفترچه و راهنمای معماها">Journal and hints</dd></div>
+    <div><dt>M</dt><dd data-fa="قطع و وصل صدا">Toggle sound</dd></div>
+    <div><dt>Esc</dt><dd data-fa="تنظیمات یا بستن صفحه">Options or close</dd></div>
+  </dl>
+  <p data-fa="بازی به زبان انگلیسی است. پیشرفتت به‌طور خودکار در همین مرورگر ذخیره می‌شود.">The game is in English. Your progress saves automatically in this browser.</p>
+  <a class="btn primary" href="game/" target="_blank" rel="noopener"><svg><use href="#play"/></svg><span data-fa="اجرای بازی در مرورگر">Play in browser</span></a>
+</dialog>
+<dialog id="viewer" aria-labelledby="artTitle">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <img alt="" id="detail">
+  <div class="reader-top"><h3 id="artTitle"></h3><a href="#prompts" id="seePrompt"><span data-fa="دیدن پرامپت تصویر">View image prompt</span> ↑</a></div>
+</dialog>
+</body>
+</html>
