@@ -1,5 +1,4 @@
 'use strict';
-const videoId = ''; // YouTube video ID
 const $ = id => document.getElementById(id);
 const text = (en,fa) => "fa" === document.documentElement.lang ? fa : en;
 const format = n => String(n).padStart(2,'0');
@@ -132,18 +131,6 @@ for(const modal of document.querySelectorAll('dialog')){
     const rect=modal.getBoundingClientRect();
     if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom) modal.close();
   });
-}
-if(/^[a-zA-Z0-9_-]{11}$/.test(videoId)){
-  const player=document.createElement('iframe');
-  player.loading='lazy';
-  player.src='https://www.youtube-nocookie.com/embed/'+videoId;
-  player.title='The Last Lantern · TunnelLab';
-  player.allowFullscreen=true;
-  player.allow='encrypted-media; picture-in-picture; fullscreen';
-  player.referrerPolicy='strict-origin-when-cross-origin';
-  document.querySelector('.poster').replaceChildren(player);
-  $('watch').href='https://www.youtube.com/watch?v='+videoId;
-  Object.assign($('watch').firstElementChild.dataset,{en:'Watch on YouTube',fa:'تماشا در یوتیوب'});
 }
 function localize(language){
   const root=document.documentElement;
